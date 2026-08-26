@@ -174,6 +174,19 @@
   .chat .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-dim);margin:0 4px 6px}
   .chat .who.r{text-align:right}
 
+  /* agent band */
+  .agent-band{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:56px;
+    border:1px solid var(--line);border-radius:20px;padding:40px;
+    background:linear-gradient(120deg,rgba(126,240,201,.06),rgba(126,240,201,.015))}
+  .agent-title{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.2vw,36px);line-height:1.12;margin-bottom:14px}
+  .agent-title em{font-style:italic;color:var(--mint)}
+  .agent-sub{color:var(--fog);font-size:14.5px}
+  .agent-sub a{color:var(--mint);text-decoration:none;border-bottom:1px solid rgba(126,240,201,.35)}
+  .agent-sub .mono{font-family:var(--mono);font-size:13px;color:#d9fff0}
+  .agent-term{margin:0;max-width:none}
+  .agent-term .term-body{font-size:13px;line-height:1.7}
+  @media(max-width:900px){.agent-band{grid-template-columns:1fr;padding:28px}}
+
   /* footer */
   footer{margin-top:120px;border-top:1px solid var(--line);padding:44px 0 60px}
   .foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -246,7 +259,7 @@
     </div>
 
     <div class="ctas">
-      <a class="btn btn-solid" href="https://github.com/ohwisey/vitality-oss#quickstart">How it works</a>
+      <a class="btn btn-solid" href="https://github.com/ohwisey/vitality-oss#two-ways-to-get-running">How it works</a>
       <a class="btn btn-ghost" href="https://github.com/ohwisey/vitality-oss">View the code</a>
     </div>
 
@@ -254,7 +267,7 @@
       <div class="stat"><div class="n">8</div><div class="l">Modules</div></div>
       <div class="stat"><div class="n">94</div><div class="l">API routes</div></div>
       <div class="stat"><div class="n">185</div><div class="l">Test suites</div></div>
-      <div class="stat"><div class="n">76</div><div class="l">SQL migrations</div></div>
+      <div class="stat"><div class="n">77</div><div class="l">SQL migrations</div></div>
       <div class="stat"><div class="n">170k</div><div class="l">Lines of TypeScript</div></div>
       <div class="stat"><div class="n">1</div><div class="l">MCP server</div></div>
     </div>
@@ -303,8 +316,27 @@
     <h2>Yours in <em>three steps.</em></h2>
     <div class="steps">
       <div class="step rv"><h3>Clone &amp; install</h3><p><code>git clone</code> the repo, then <code>pnpm install</code>. Node 20+, that's it.</p></div>
-      <div class="step rv"><h3>Point it at Supabase</h3><p>Create a free Supabase project and apply the schema with <code>supabase db push</code> — 76 migrations, RLS included.</p></div>
+      <div class="step rv"><h3>Point it at Supabase</h3><p>Create a free Supabase project and apply the schema with <code>supabase db push</code> — 77 migrations, RLS included.</p></div>
       <div class="step rv"><h3>Run it</h3><p>Copy <code>.env.example</code> to <code>.env.local</code>, fill in the Supabase keys, and <code>pnpm dev</code>. Every other integration is optional.</p></div>
+    </div>
+
+    <div class="agent-band rv">
+      <div>
+        <div class="sec-kicker">Or skip all three</div>
+        <h3 class="agent-title">Hand it to your <em>coding agent.</em></h3>
+        <p class="agent-sub">The repo ships <a href="https://github.com/ohwisey/vitality-oss/blob/main/SETUP-PROMPT.md">SETUP-PROMPT.md</a> — paste it
+          into Claude Code, Codex, or any coding agent with a terminal. It checks your machine, provisions
+          Supabase, applies all 77 migrations, writes <span class="mono">.env.local</span>, boots the app,
+          and deploys to Vercel — asking you only for the keys it genuinely can't create itself.</p>
+      </div>
+      <div class="term agent-term">
+        <div class="term-bar"><b></b><b></b><b></b></div>
+        <div class="term-body" style="flex-direction:column;align-items:flex-start;gap:8px">
+          <div><span class="p">$</span> <span class="cmd">claude</span></div>
+          <div style="color:var(--fog)">&gt; Read SETUP-PROMPT.md and set this app up for me</div>
+          <div style="color:var(--mint-dim)">✓ Supabase project created · 77 migrations applied<br>✓ .env.local written · dev server on :3000<br>✓ Deployed to Vercel<span class="caret"></span></div>
+        </div>
+      </div>
     </div>
   </section>
 </div>
