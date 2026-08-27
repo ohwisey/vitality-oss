@@ -107,6 +107,8 @@
   .term-bar b:nth-child(3){background:rgba(126,240,201,.45)}
   .term-body{padding:18px 20px;font-family:var(--mono);font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .term-body .p{color:var(--mint-dim)}
+  .term-hint{font-size:13px;color:var(--fog);margin:12px auto 0;max-width:620px;opacity:0;animation:rise .9s .58s cubic-bezier(.2,.7,.2,1) forwards}
+  .term-hint a{color:var(--mint);text-decoration:none;border-bottom:1px solid rgba(126,240,201,.35)}
   .term-body .cmd{color:#d9fff0}
   .caret{display:inline-block;width:8px;height:17px;background:var(--mint);margin-left:2px;animation:blink 1.1s steps(1) infinite;vertical-align:-3px}
   @keyframes blink{50%{opacity:0}}
@@ -252,11 +254,12 @@
     <div class="term">
       <div class="term-bar"><b></b><b></b><b></b></div>
       <div class="term-body">
-        <span class="p">$</span>
-        <span class="cmd" id="cloneCmd">git clone https://github.com/ohwisey/vitality-oss.git</span><span class="caret"></span>
-        <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('cloneCmd').textContent).then(()=>{this.textContent='copied';setTimeout(()=>this.textContent='copy',1400)})">copy</button>
+        <span class="p">&gt;</span>
+        <span class="cmd" id="onePrompt">Clone https://github.com/ohwisey/vitality-oss and follow its SETUP-PROMPT.md exactly — set everything up, run it, and help me sign up.</span><span class="caret"></span>
+        <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('onePrompt').textContent).then(()=>{this.textContent='copied';setTimeout(()=>this.textContent='copy',1400)})">copy</button>
       </div>
     </div>
+    <p class="term-hint">One prompt does it all — paste into Claude Code, Codex, or Cursor. Prefer doing it by hand? <a href="https://github.com/ohwisey/vitality-oss#quickstart-manual">Ten-minute quickstart</a>.</p>
 
     <div class="ctas">
       <a class="btn btn-solid" href="https://github.com/ohwisey/vitality-oss#two-ways-to-get-running">How it works</a>
